@@ -1,14 +1,16 @@
+import time
 import mysql.connector
 
-conn = mysql.connector.connect(
-    host="db",
-    user="root",
-    password="root",
-    database="testdb"
-)
-
-cursor = conn.cursor()
-cursor.execute("SELECT 'Hello from MySQL in Docker!")
-result = cursor.fetchone()
-
-print(result)
+while True:
+    try:
+        conn = mysql.connector.connect(
+            host="db",
+            user="root",
+            password="root",
+            database="testdb"
+        )
+        print("Connected to DB ✅")
+        break
+    except:
+        print("Waiting for DB...")
+        time.sleep(3)
