@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Docker Journey</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+body{
+  margin:0;
+  font-family:Inter, sans-serif;
+  background:#0f172a;
+  color:#e5e7eb;
+}
+
+.container{
+  max-width:900px;
+  margin:auto;
+  padding:40px 20px;
+}
+
+h1{
+  text-align:center;
+  margin-bottom:10px;
+}
+
+.subtitle{
+  text-align:center;
+  color:#9ca3af;
+  margin-bottom:40px;
+}
+
+/* TIMELINE */
+.timeline{
+  border-left:2px solid #3b82f6;
+  padding-left:20px;
+}
+
+.step{
+  margin-bottom:30px;
+  position:relative;
+}
+
+.step::before{
+  content:"";
+  position:absolute;
+  left:-11px;
+  top:5px;
+  width:15px;
+  height:15px;
+  background:#3b82f6;
+  border-radius:50%;
+}
+
+.step h3{
+  margin-bottom:5px;
+}
+
+.step p{
+  color:#9ca3af;
+  font-size:14px;
+}
+
+/* CARD */
+.highlight{
+  background:#111827;
+  border:1px solid #1f2937;
+  border-radius:12px;
+  padding:20px;
+  margin-top:40px;
+}
+
+.footer{
+  text-align:center;
+  margin-top:40px;
+  color:#6b7280;
+  font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🚀 My Docker Learning Journey</h1>
+<p class="subtitle">From Setup → Debugging → Real Applications</p>
+
+<div class="timeline">
+
+  <div class="step">
+    <h3>📦 Started with Installation</h3>
+    <p>Installed Docker Desktop, faced permission issues, learned about admin rights and system setup.</p>
+  </div>
+
+  <div class="step">
+    <h3>🐧 WSL & Environment Setup</h3>
+    <p>Configured WSL2 and Ubuntu to run Docker smoothly on Windows.</p>
+  </div>
+
+  <div class="step">
+    <h3>🧪 First Node.js Container</h3>
+    <p>Built and ran a simple Node.js server using Dockerfile and exposed it via port mapping.</p>
+  </div>
+
+  <div class="step">
+    <h3>⚠️ Debugging Real Errors</h3>
+    <p>Faced issues like missing package.json, port conflicts, and container crashes—and learned to fix them using logs.</p>
+  </div>
+
+  <div class="step">
+    <h3>🔁 Understanding Docker Workflow</h3>
+    <p>Learned how Docker builds images and why code changes require rebuild or volume mounting.</p>
+  </div>
+
+  <div class="step">
+    <h3>🗄️ Multi-Container Setup</h3>
+    <p>Used Docker Compose to connect Python app with MySQL database.</p>
+  </div>
+
+  <div class="step">
+    <h3>🔥 Solved Real Backend Issue</h3>
+    <p>Handled service readiness problem where app tried to connect before DB was ready using retry logic.</p>
+  </div>
+
+  <div class="step">
+    <h3>📊 Built Visual Learning Tools</h3>
+    <p>Created HTML pages to simplify Docker commands and concepts visually.</p>
+  </div>
+
+</div>
+
+<div class="highlight">
+  <h3>💡 Key Takeaways</h3>
+  <p>
+    Docker is not just about running containers. It’s about understanding environments, debugging systems,
+    and building scalable applications with consistency.
+  </p>
+</div>
+
+<div class="footer">
+  Built by Abhoy Ghosh • Learning in Public 🚀
+</div>
+
+</div>
+
+</body>
+</html>
