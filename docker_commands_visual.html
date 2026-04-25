@@ -1,0 +1,589 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);font-size:14px;color:var(--color-text-primary);background:transparent}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px;padding-bottom:14px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.nb{padding:5px 13px;border:0.5px solid var(--color-border-tertiary);border-radius:20px;cursor:pointer;font-size:12px;background:var(--color-background-secondary);color:var(--color-text-secondary);transition:all .15s}
+.nb:hover{border-color:var(--color-border-secondary);color:var(--color-text-primary)}
+.nb.on{background:#185FA5;border-color:#185FA5;color:#fff}
+.sec{display:none}.sec.on{display:block}
+h3{font-size:15px;font-weight:500;margin:0 0 14px}
+.cmd-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.cmd-card h4{font-size:13px;font-weight:500;margin-bottom:10px;color:var(--color-text-secondary)}
+code{font-family:var(--font-mono);font-size:12px;background:var(--color-background-secondary);padding:2px 7px;border-radius:4px}
+p.note{font-size:12px;color:var(--color-text-secondary);margin-top:8px;line-height:1.5}
+</style>
+
+<div style="margin-bottom:18px">
+  <div style="font-size:18px;font-weight:500;margin-bottom:4px">Docker commands — visual guide</div>
+  <p style="font-size:13px;color:var(--color-text-secondary);margin:0">Click a category to see how each command works, step by step</p>
+</div>
+
+<div class="nav">
+  <button class="nb on" onclick="show('images',this)">Images</button>
+  <button class="nb" onclick="show('containers',this)">Containers</button>
+  <button class="nb" onclick="show('run',this)">docker run flags</button>
+  <button class="nb" onclick="show('debug',this)">Debug</button>
+  <button class="nb" onclick="show('volumes',this)">Volumes</button>
+  <button class="nb" onclick="show('network',this)">Networks</button>
+  <button class="nb" onclick="show('hub',this)">Registry</button>
+  <button class="nb" onclick="show('lifecycle',this)">Lifecycle</button>
+</div>
+
+<!-- IMAGES -->
+<div class="sec on" id="images">
+<h3>Image commands</h3>
+
+<div class="cmd-card">
+  <h4>docker build -t myapp:v1 .</h4>
+  <svg width="100%" viewBox="0 0 640 130" role="img"><title>docker build flow</title><desc>Dockerfile and source code are read, layers are built one by one, and a final tagged image is produced.</desc>
+    <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+    <g class="c-gray"><rect x="20" y="42" width="110" height="44" rx="8" stroke-width="0.5"/><text class="th" x="75" y="60" text-anchor="middle" dominant-baseline="central">Dockerfile</text><text class="ts" x="75" y="76" text-anchor="middle" dominant-baseline="central">+ source code</text></g>
+    <line x1="132" y1="64" x2="170" y2="64" class="arr" marker-end="url(#a)" stroke="#185FA5"/>
+    <g class="c-blue"><rect x="172" y="42" width="120" height="44" rx="8" stroke-width="0.5"/><text class="th" x="232" y="60" text-anchor="middle" dominant-baseline="central">Build engine</text><text class="ts" x="232" y="76" text-anchor="middle" dominant-baseline="central">reads instructions</text></g>
+    <line x1="294" y1="64" x2="332" y2="64" class="arr" marker-end="url(#a)" stroke="#185FA5"/>
+    <g class="c-teal"><rect x="334" y="20" width="100" height="30" rx="6" stroke-width="0.5"/><text class="th" x="384" y="35" text-anchor="middle" dominant-baseline="central">Layer 1</text></g>
+    <g class="c-teal"><rect x="334" y="56" width="100" height="30" rx="6" stroke-width="0.5"/><text class="th" x="384" y="71" text-anchor="middle" dominant-baseline="central">Layer 2</text></g>
+    <g class="c-teal"><rect x="334" y="92" width="100" height="30" rx="6" stroke-width="0.5"/><text class="th" x="384" y="107" text-anchor="middle" dominant-baseline="central">Layer 3</text></g>
+    <line x1="436" y1="64" x2="474" y2="64" class="arr" marker-end="url(#a)" stroke="#0F6E56"/>
+    <g class="c-green"><rect x="476" y="42" width="140" height="44" rx="8" stroke-width="0.5"/><text class="th" x="546" y="60" text-anchor="middle" dominant-baseline="central">myapp:v1</text><text class="ts" x="546" y="76" text-anchor="middle" dominant-baseline="central">tagged image ready</text></g>
+  </svg>
+  <p class="note">The dot <code>.</code> = build context (current directory). <code>-t</code> tags the resulting image. Each Dockerfile instruction becomes a cached layer.</p>
+</div>
+
+<div class="cmd-card">
+  <h4>docker images &nbsp;/&nbsp; docker rmi &lt;image&gt; &nbsp;/&nbsp; docker image prune</h4>
+  <svg width="100%" viewBox="0 0 640 160" role="img"><title>image store operations</title><desc>Local image store showing list, delete single, and prune unused operations.</desc>
+    <defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+    <rect x="20" y="20" width="280" height="130" rx="10" fill="none" stroke="var(--color-border-tertiary)" stroke-width="0.5" stroke-dasharray="4 3"/>
+    <text class="ts" x="34" y="38" dominant-baseline="central">Local image store</text>
+    <g class="c-blue"><rect x="34" y="48" width="120" height="30" rx="6" stroke-width="0.5"/><text class="th" x="94" y="63" text-anchor="middle" dominant-baseline="central">nginx:latest</text></g>
+    <g class="c-blue"><rect x="34" y="86" width="120" height="30" rx="6" stroke-width="0.5"/><text class="th" x="94" y="101" text-anchor="middle" dominant-baseline="central">myapp:v1</text></g>
+    <g class="c-gray"><rect x="34" y="124" width="120" height="20" rx="5" stroke-width="0.5"/><text class="ts" x="94" y="134" text-anchor="middle" dominant-baseline="central">&lt;none&gt; dangling</text></g>
+    <text class="ts" x="168" y="63" dominant-baseline="central">← docker images</text>
+    <text class="ts" x="168" y="101" dominant-baseline="central">← docker rmi myapp:v1</text>
+    <text class="ts" x="168" y="134" dominant-baseline="central">← docker image prune</text>
+    <line x1="154" y1="134" x2="200" y2="134" stroke="#A32D2D" stroke-width="0.5" stroke-dasharray="3 2"/>
+    <text class="ts" x="340" y="55" dominant-baseline="central" fill="#0C447C">docker images</text>
+    <text class="ts" x="340" y="75" dominant-baseline="central">→ lists all local images with</text>
+    <text class="ts" x="340" y="91" dominant-baseline="central">   repository, tag, ID, size</text>
+    <text class="ts" x="340" y="115" dominant-baseline="central" fill="#791F1F">docker rmi / image prune</text>
+    <text class="ts" x="340" y="135" dominant-baseline="central">→ removes image from local</text>
+    <text class="ts" x="340" y="151" dominant-baseline="central">   store (not from registry)</text>
+  </svg>
+</div>
+
+<div class="cmd-card">
+  <h4>docker history &lt;image&gt;</h4>
+  <svg width="100%" viewBox="0 0 640 120" role="img"><title>docker history shows layers</title><desc>Each layer in an image is listed with its instruction, size and timestamp.</desc>
+    <defs><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+    <g class="c-purple"><rect x="20" y="38" width="100" height="44" rx="8" stroke-width="0.5"/><text class="th" x="70" y="57" text-anchor="middle" dominant-baseline="central">myapp:v1</text><text class="ts" x="70" y="73" text-anchor="middle" dominant-baseline="central">image</text></g>
+    <line x1="122" y1="60" x2="158" y2="60" class="arr" marker-end="url(#a3)" stroke="#534AB7"/>
+    <text class="ts" x="140" y="50" text-anchor="middle">history</text>
+    <rect x="162" y="18" width="450" height="84" rx="8" fill="var(--color-background-secondary)" stroke="var(--color-border-tertiary)" stroke-width="0.5"/>
+    <text class="ts" x="178" y="36" dominant-baseline="central" font-family="var(--font-mono)">CMD ["python","app.py"]   0B</text>
+    <text class="ts" x="178" y="54" dominant-baseline="central" font-family="var(--font-mono)">COPY . /app             2.3MB</text>
+    <text class="ts" x="178" y="72" dominant-baseline="central" font-family="var(--font-mono)">RUN pip install …      48.1MB</text>
+    <text class="ts" x="178" y="90" dominant-baseline="central" font-family="var(--font-mono)">FROM python:3.11-slim  97.8MB</text>
+  </svg>
+  <p class="note">Shows every layer, its creating instruction, and disk size. Useful for spotting bloated layers to optimise.</p>
+</div>
+</div>
+
+<!-- CONTAINERS -->
+<div class="sec" id="containers">
+<h3>Container lifecycle commands</h3>
+
+<div class="cmd-card">
+  <h4>docker ps &nbsp;/&nbsp; docker ps -a</h4>
+  <svg width="100%" viewBox="0 0 640 150" role="img"><title>docker ps shows running containers</title><desc>docker ps lists running containers; docker ps -a includes stopped ones too.</desc>
+    <rect x="20" y="20" width="600" height="52" rx="8" fill="var(--color-background-secondary)" stroke="var(--color-border-tertiary)" stroke-width="0.5"/>
+    <text class="ts" x="36" y="46" dominant-baseline="central" font-family="var(--font-mono)">CONTAINER ID   IMAGE        STATUS         PORTS           NAMES</text>
+    <rect x="20" y="78" width="600" height="28" rx="4" fill="var(--color-background-secondary)" stroke="var(--color-border-tertiary)" stroke-width="0.5"/>
+    <text class="ts" x="36" y="92" dominant-baseline="central" font-family="var(--font-mono)" fill="#0C447C">a3f2b1c9d4e5   nginx:latest   Up 3 hours    0.0.0.0:80->80   webserver</text>
+    <rect x="20" y="110" width="600" height="28" rx="4" fill="var(--color-background-secondary)" stroke="var(--color-border-tertiary)" stroke-width="0.5"/>
+    <text class="ts" x="36" y="124" dominant-baseline="central" font-family="var(--font-mono)" fill="#888780">9b8c7d6e5f4a   myapp:v1      Exited (0)     —               myapp   ← only with -a</text>
+  </svg>
+  <p class="note"><code>docker ps</code> = only running. <code>docker ps -a</code> = all including stopped. The Exited row is hidden without <code>-a</code>.</p>
+</div>
+
+<div class="cmd-card">
+  <h4>docker start / stop / restart / rm</h4>
+  <svg width="100%" viewBox="0 0 640 170" role="img"><title>container state machine</title><desc>Container states: created, running, paused, stopped, removed, with transitions between them.</desc>
+    <defs><marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+    <g class="c-gray"><rect x="20" y="65" width="90" height="38" rx="8" stroke-width="0.5"/><text class="th" x="65" y="84" text-anchor="middle" dominant-baseline="central">created</text></g>
+    <line x1="112" y1="84" x2="148" y2="84" class="arr" marker-end="url(#as)" stroke="#185FA5"/>
+    <text class="ts" x="130" y="76" text-anchor="middle">start</text>
+    <g class="c-green"><rect x="150" y="65" width="90" height="38" rx="8" stroke-width="0.5"/><text class="th" x="195" y="84" text-anchor="middle" dominant-baseline="central">running</text></g>
+    <line x1="242" y1="84" x2="278" y2="84" class="arr" marker-end="url(#as)" stroke="#854F0B"/>
+    <text class="ts" x="260" y="76" text-anchor="middle">stop</text>
+    <g class="c-amber"><rect x="280" y="65" width="90" height="38" rx="8" stroke-width="0.5"/><text class="th" x="325" y="84" text-anchor="middle" dominant-baseline="central">stopped</text></g>
+    <line x1="372" y1="84" x2="408" y2="84" class="arr" marker-end="url(#as)" stroke="#A32D2D"/>
+    <text class="ts" x="390" y="76" text-anchor="middle">rm</text>
+    <g class="c-red"><rect x="410" y="65" width="90" height="38" rx="8" stroke-width="0.5"/><text class="th" x="455" y="84" text-anchor="middle" dominant-baseline="central">removed</text></g>
+    <path d="M195 103 L195 140 L325 140 L325 105" fill="none" stroke="#185FA5" stroke-width="0.5" stroke-dasharray="4 3" marker-end="url(#as)"/>
+    <text class="ts" x="260" y="132" text-anchor="middle">restart</text>
+    <line x1="242" y1="120" x2="280" y2="120" class="arr" marker-end="url(#as)" stroke="#534AB7"/>
+    <g class="c-purple"><rect x="150" y="108" width="90" height="28" rx="6" stroke-width="0.5"/><text class="th" x="195" y="122" text-anchor="middle" dominant-baseline="central">paused</text></g>
+    <text class="ts" x="215" y="120" text-anchor="middle">pause</text>
+    <text class="ts" x="264" y="118" text-anchor="middle">unpause</text>
+    <line x1="242" y1="122" x2="280" y2="122" fill="none"/>
+  </svg>
+  <p class="note">Use <code>docker rm -f</code> to force-remove a running container in one step.</p>
+</div>
+
+<div class="cmd-card">
+  <h4>docker inspect &lt;container&gt;</h4>
+  <svg width="100%" viewBox="0 0 640 110" role="img"><title>docker inspect reveals container config</title><desc>Inspect reads the container's internal JSON and surfaces env vars, mounts, network settings, and IP address.</desc>
+    <defs><marker id="ai" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+    <g class="c-blue"><rect x="20" y="35" width="110" height="38" rx="8" stroke-width="0.5"/><text class="th" x="75" y="54" text-anchor="middle" dominant-baseline="central">container</text></g>
+    <line x1="132" y1="54" x2="168" y2="54" class="arr" marker-end="url(#ai)" stroke="#185FA5"/>
+    <text class="ts" x="150" y="46" text-anchor="middle">inspect</text>
+    <rect x="172" y="14" width="440" height="84" rx="8" fill="var(--color-background-secondary)" stroke="var(--color-border-tertiary)" stroke-width="0.5"/>
+    <text class="ts" x="188" y="32" dominant-baseline="central">Env:   DB_URL=postgres://..., NODE_ENV=production</text>
+    <text class="ts" x="188" y="50" dominant-baseline="central">Mounts: /data → myvolume (named)</text>
+    <text class="ts" x="188" y="68" dominant-baseline="central">Network: bridge, IPAddress: 172.17.0.3</text>
+    <text class="ts" x="188" y="86" dominant-baseline="central">Ports: 8000/tcp → 0.0.0.0:8080</text>
+  </svg>
+</div>
+</div>
+
+<!-- RUN FLAGS -->
+<div class="sec" id="run">
+<h3>docker run — flags visualised</h3>
+
+<div class="cmd-card">
+  <h4>-d &nbsp; detached mode</h4>
+  <svg width="100%" viewBox="0 0 640 110" role="img"><title>detached vs foreground</title><desc>Without -d the terminal is attached and blocks. With -d the container runs in background and the terminal is free.</desc>
+    <defs><marker id="ad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+    <g class="c-amber"><rect x="20" y="20" width="130" height="72" rx="8" stroke-width="0.5"/><text class="th" x="85" y="44" text-anchor="middle" dominant-baseline="central">without -d</text><text class="ts" x="85" y="62" text-anchor="middle" dominant-baseline="central">terminal blocked</text><text class="ts" x="85" y="78" text-anchor="middle" dominant-baseline="central">Ctrl+C to stop</text></g>
+    <text class="ts" x="200" y="57" text-anchor="middle">vs</text>
+    <g class="c-green"><rect x="240" y="20" width="130" height="72" rx="8" stroke-width="0.5"/><text class="th" x="305" y="44" text-anchor="middle" dominant-baseline="central">with -d</text><text class="ts" x="305" y="62" text-anchor="middle" dominant-baseline="central">runs in background</text><text class="ts" x="305" y="78" text-anchor="middle" dominant-baseline="central">returns container ID</text></g>
+    <line x1="372" y1="56" x2="410" y2="56" class="arr" marker-end="url(#ad)" stroke="#3B6D11"/>
+    <g class="c-gray"><rect x="412" y="35" width="190" height="42" rx="8" stroke-width="0.5"/><text class="th" x="507" y="52" text-anchor="middle" dominant-baseline="central">a3f2b1c9d4e5ef01</text><text class="ts" x="507" y="67" text-anchor="middle" dominant-baseline="central">container ID printed</text></g>
+  </svg>
+</div>
+
+<div class="cmd-card">
+  <h4>-p host:container &nbsp; port mapping</h4>
+  <svg width="100%" viewBox="0 0 640 130" role="img"><title>port mapping diagram</title><desc>Browser requests port 8080 on the host. Docker maps it to port 80 inside the container where the app listens.</desc>
+    <defs><marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+    <g class="c-gray"><rect x="20" y="45" width="100" height="40" rx="8" stroke-width="0.5"/><text class="th" x="70" y="62" text-anchor="middle" dominant-baseline="central">Browser</text><text class="ts" x="70" y="76" text-anchor="middle" dominant-baseline="central">:8080</text></g>
+    <line x1="122" y1="65" x2="158" y2="65" class="arr" marker-end="url(#ap)" stroke="#185FA5"/>
+    <rect x="162" y="18" width="300" height="100" rx="10" fill="none" stroke="var(--color-border-secondary)" stroke-width="0.5" stroke-dasharray="5 3"/>
+    <text class="ts" x="178" y="36" dominant-baseline="central">Host machine</text>
+    <g class="c-blue"><rect x="178" y="44" width="80" height="40" rx="6" stroke-width="0.5"/><text class="th" x="218" y="61" text-anchor="middle" dominant-baseline="central">port 8080</text><text class="ts" x="218" y="75" text-anchor="middle" dominant-baseline="central">host</text></g>
+    <line x1="260" y1="64" x2="295" y2="64" class="arr" marker-end="url(#ap)" stroke="#185FA5"/>
+    <text class="ts" x="278" y="56" text-anchor="middle">-p</text>
+    <g class="c-teal"><rect x="298" y="44" width="80" height="40" rx="6" stroke-width="0.5"/><text class="th" x="338" y="61" text-anchor="middle" dominant-baseline="central">port 80</text><text class="ts" x="338" y="75" text-anchor="middle" dominant-baseline="central">container</text></g>
+    <line x1="380" y1="65" x2="415" y2="65" class="arr" marker-end="url(#ap)" stroke="#0F6E56"/>
+    <g class="c-green"><rect x="418" y="44" width="100" height="40" rx="8" stroke-width="0.5"/><text class="th" x="468" y="61" text-anchor="middle" dominant-baseline="central">nginx app</text><text class="ts" x="468" y="75" text-anchor="middle" dominant-baseline="central">listening :80</text></g>
+    <text class="ts" x="312" y="115" text-anchor="middle">docker run -p 8080:80 nginx</text>
+  </svg>
+</div>
+
+<div class="cmd-card">
+  <h4>-v &nbsp; volume mount &nbsp; / &nbsp; -e &nbsp; env var &nbsp; / &nbsp; --name &nbsp; / &nbsp; --rm</h4>
+  <svg width="100%" viewBox="0 0 640 148" role="img"><title>common docker run flags</title><desc>Four key flags shown side by side: volume mount, env var, custom name, auto-remove.</desc>
+    <g class="c-teal"><rect x="20" y="20" width="130" height="54" rx="8" stroke-width="0.5"/><text class="th" x="85" y="40" text-anchor="middle" dominant-baseline="central">-v vol:/data</text><text class="ts" x="85" y="57" text-anchor="middle" dominant-baseline="central">mounts named</text><text class="ts" x="85" y="71" text-anchor="middle" dominant-baseline="central">volume at /data</text></g>
+    <g class="c-purple"><rect x="164" y="20" width="130" height="54" rx="8" stroke-width="0.5"/><text class="th" x="229" y="40" text-anchor="middle" dominant-baseline="central">-e KEY=val</text><text class="ts" x="229" y="57" text-anchor="middle" dominant-baseline="central">sets environment</text><text class="ts" x="229" y="71" text-anchor="middle" dominant-baseline="central">variable in container</text></g>
+    <g class="c-blue"><rect x="308" y="20" width="130" height="54" rx="8" stroke-width="0.5"/><text class="th" x="373" y="40" text-anchor="middle" dominant-baseline="central">--name myapp</text><text class="ts" x="373" y="57" text-anchor="middle" dominant-baseline="central">gives container a</text><text class="ts" x="373" y="71" text-anchor="middle" dominant-baseline="central">human-readable name</text></g>
+    <g class="c-amber"><rect x="452" y="20" width="100" height="54" rx="8" stroke-width="0.5"/><text class="th" x="502" y="40" text-anchor="middle" dominant-baseline="central">--rm</text><text class="ts" x="502" y="57" text-anchor="middle" dominant-baseline="central">auto-deletes</text><text class="ts" x="502" y="71" text-anchor="middle" dominant-baseline="central">on exit</text></g>
+    <rect x="20" y="90" width="610" height="44" rx="8" fill="var(--color-background-secondary)" stroke="var(--color-border-tertiary)" stroke-width="0.5"/>
+    <text class="ts" x="36" y="112" dominant-baseline="central" font-family="var(--font-mono)">docker run --rm --name myapp -e DB=postgres -v pgdata:/data -p 5432:5432 postgres</text>
+  </svg>
+</div>
+
+<div class="cmd-card">
+  <h4>-it &nbsp; interactive terminal</h4>
+  <svg width="100%" viewBox="0 0 640 110" role="img"><title>-it flag opens interactive terminal</title><desc>-i keeps stdin open, -t allocates a pseudo-TTY. Together they give a usable shell inside the container.</desc>
+    <defs><marker id="ait" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+    <g class="c-gray"><rect x="20" y="35" width="120" height="40" rx="8" stroke-width="0.5"/><text class="th" x="80" y="52" text-anchor="middle" dominant-baseline="central">Your terminal</text><text class="ts" x="80" y="66" text-anchor="middle" dominant-baseline="central">keyboard + display</text></g>
+    <line x1="142" y1="55" x2="180" y2="55" class="arr" marker-end="url(#ait)" stroke="#185FA5"/>
+    <text class="ts" x="161" y="47" text-anchor="middle">-it</text>
+    <g class="c-blue"><rect x="182" y="35" width="150" height="40" rx="8" stroke-width="0.5"/><text class="th" x="257" y="52" text-anchor="middle" dominant-baseline="central">container shell</text><text class="ts" x="257" y="66" text-anchor="middle" dominant-baseline="central">root@a3f2:/app #</text></g>
+    <text class="ts" x="366" y="44" dominant-baseline="central">-i = keep stdin open</text>
+    <text class="ts" x="366" y="62" dominant-baseline="central">-t = allocate pseudo-TTY</text>
+    <text class="ts" x="366" y="80" dominant-baseline="central">together = usable shell session</text>
+  </svg>
+</div>
+</div>
+
+<!-- DEBUG -->
+<div class="sec" id="debug">
+<h3>Debugging commands</h3>
+
+<div class="cmd-card">
+  <h4>docker logs &lt;container&gt;</h4>
+  <svg width="100%" viewBox="0 0 640 120" role="img"><title>docker logs streams container stdout</title><desc>The container writes to stdout and stderr. docker logs reads those streams and prints them to your terminal.</desc>
+    <defs><marker id="al" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+    <g class="c-blue"><rect x="20" y="40" width="130" height="40" rx="8" stroke-width="0.5"/><text class="th" x="85" y="57" text-anchor="middle" dominant-baseline="central">container process</text><text class="ts" x="85" y="72" text-anchor="middle" dominant-baseline="central">stdout / stderr</text></g>
+    <line x1="152" y1="60" x2="190" y2="60" class="arr" marker-end="url(#al)" stroke="#185FA5"/>
+    <rect x="194" y="14" width="240" height="92" rx="8" fill="var(--color-background-secondary)" stroke="var(--color-border-tertiary)" stroke-width="0.5"/>
+    <text class="ts" x="210" y="34" dominant-baseline="central" font-family="var(--font-mono)">[INFO] Server started</text>
+    <text class="ts" x="210" y="52" dominant-baseline="central" font-family="var(--font-mono)">[INFO] Listening on :8000</text>
+    <text class="ts" x="210" y="70" dominant-baseline="central" font-family="var(--font-mono)" fill="#A32D2D">[ERROR] DB timeout!</text>
+    <text class="ts" x="210" y="88" dominant-baseline="central" font-family="var(--font-mono)">[INFO] Retrying…</text>
+    <line x1="436" y1="60" x2="474" y2="60" class="arr" marker-end="url(#al)" stroke="#185FA5"/>
+    <g class="c-gray"><rect x="476" y="40" width="130" height="40" rx="8" stroke-width="0.5"/><text class="th" x="541" y="57" text-anchor="middle" dominant-baseline="central">your terminal</text><text class="ts" x="541" y="72" text-anchor="middle" dominant-baseline="central">docker logs -f</text></g>
+  </svg>
+  <p class="note"><code>-f</code> = follow (stream live). <code>--tail 50</code> = last 50 lines only. <code>--since 5m</code> = last 5 minutes.</p>
+</div>
+
+<div class="cmd-card">
+  <h4>docker exec -it &lt;container&gt; /bin/bash</h4>
+  <svg width="100%" viewBox="0 0 640 120" role="img"><title>docker exec runs a command inside a running container</title><desc>exec spawns a new process inside the already-running container namespace, giving you a live shell.</desc>
+    <defs><marker id="ae" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+    <rect x="160" y="14" width="300" height="100" rx="12" fill="none" stroke="var(--color-border-secondary)" stroke-width="0.5" stroke-dasharray="5 3"/>
+    <text class="ts" x="176" y="32" dominant-baseline="central">running container</text>
+    <g class="c-green"><rect x="176" y="42" width="130" height="34" rx="6" stroke-width="0.5"/><text class="th" x="241" y="59" text-anchor="middle" dominant-baseline="central">main process (PID 1)</text></g>
+    <g class="c-teal"><rect x="176" y="86" width="130" height="24" rx="6" stroke-width="0.5"/><text class="th" x="241" y="98" text-anchor="middle" dominant-baseline="central">/bin/bash (new PID)</text></g>
+    <line x1="20" y1="82" x2="174" y2="96" class="arr" marker-end="url(#ae)" stroke="#0F6E56"/>
+    <text class="ts" x="90" y="76" text-anchor="middle">docker exec -it</text>
+    <text class="ts" x="336" y="42" dominant-baseline="central">exec spawns a NEW process</text>
+    <text class="ts" x="336" y="60" dominant-baseline="central">inside the container's</text>
+    <text class="ts" x="336" y="78" dominant-baseline="central">namespace — main process</text>
+    <text class="ts" x="336" y="96" dominant-baseline="central">is unaffected</text>
+  </svg>
+</div>
+
+<div class="cmd-card">
+  <h4>docker stats &nbsp;/&nbsp; docker top &nbsp;/&nbsp; docker diff</h4>
+  <svg width="100%" viewBox="0 0 640 110" role="img"><title>three diagnostic commands</title><desc>stats shows live CPU and memory; top shows processes; diff shows filesystem changes from the base image.</desc>
+    <g class="c-blue"><rect x="20" y="20" width="140" height="72" rx="8" stroke-width="0.5"/><text class="th" x="90" y="42" text-anchor="middle" dominant-baseline="central">docker stats</text><text class="ts" x="90" y="58" text-anchor="middle" dominant-baseline="central">live CPU, RAM,</text><text class="ts" x="90" y="73" text-anchor="middle" dominant-baseline="central">net I/O per container</text></g>
+    <g class="c-purple"><rect x="174" y="20" width="140" height="72" rx="8" stroke-width="0.5"/><text class="th" x="244" y="42" text-anchor="middle" dominant-baseline="central">docker top</text><text class="ts" x="244" y="58" text-anchor="middle" dominant-baseline="central">processes running</text><text class="ts" x="244" y="73" text-anchor="middle" dominant-baseline="central">inside container</text></g>
+    <g class="c-amber"><rect x="328" y="20" width="140" height="72" rx="8" stroke-width="0.5"/><text class="th" x="398" y="42" text-anchor="middle" dominant-baseline="central">docker diff</text><text class="ts" x="398" y="58" text-anchor="middle" dominant-baseline="central">A=added C=changed</text><text class="ts" x="398" y="73" text-anchor="middle" dominant-baseline="central">D=deleted files</text></g>
+    <g class="c-teal"><rect x="482" y="20" width="130" height="72" rx="8" stroke-width="0.5"/><text class="th" x="547" y="42" text-anchor="middle" dominant-baseline="central">docker cp</text><text class="ts" x="547" y="58" text-anchor="middle" dominant-baseline="central">copy files in/out</text><text class="ts" x="547" y="73" text-anchor="middle" dominant-baseline="central">of any container</text></g>
+  </svg>
+</div>
+</div>
+
+<!-- VOLUMES -->
+<div class="sec" id="volumes">
+<h3>Volume commands</h3>
+
+<div class="cmd-card">
+  <h4>Named vs bind mount vs tmpfs</h4>
+  <svg width="100%" viewBox="0 0 640 170" role="img"><title>three volume types compared</title><desc>Named volumes are stored in Docker-managed storage. Bind mounts point to a host directory. tmpfs lives in RAM only.</desc>
+    <defs><marker id="av" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+    <g class="c-blue"><rect x="240" y="20" width="150" height="40" rx="8" stroke-width="0.5"/><text class="th" x="315" y="40" text-anchor="middle" dominant-baseline="central">container /data</text></g>
+    <line x1="315" y1="62" x2="100" y2="100" class="arr" marker-end="url(#av)" stroke="#185FA5"/>
+    <line x1="315" y1="62" x2="315" y2="100" class="arr" marker-end="url(#av)" stroke="#0F6E56"/>
+    <line x1="315" y1="62" x2="530" y2="100" class="arr" marker-end="url(#av)" stroke="#854F0B"/>
+    <g class="c-teal"><rect x="30" y="102" width="140" height="52" rx="8" stroke-width="0.5"/><text class="th" x="100" y="122" text-anchor="middle" dominant-baseline="central">named volume</text><text class="ts" x="100" y="138" text-anchor="middle" dominant-baseline="central">Docker-managed disk</text></g>
+    <g class="c-green"><rect x="235" y="102" width="160" height="52" rx="8" stroke-width="0.5"/><text class="th" x="315" y="122" text-anchor="middle" dominant-baseline="central">bind mount</text><text class="ts" x="315" y="138" text-anchor="middle" dominant-baseline="central">host filesystem path</text></g>
+    <g class="c-amber"><rect x="450" y="102" width="150" height="52" rx="8" stroke-width="0.5"/><text class="th" x="525" y="122" text-anchor="middle" dominant-baseline="central">tmpfs</text><text class="ts" x="525" y="138" text-anchor="middle" dominant-baseline="central">RAM only, ephemeral</text></g>
+    <text class="ts" x="100" y="163" text-anchor="middle">-v mydata:/data</text>
+    <text class="ts" x="315" y="163" text-anchor="middle">-v $(pwd):/app</text>
+    <text class="ts" x="525" y="163" text-anchor="middle">--tmpfs /cache</text>
+  </svg>
+</div>
+
+<div class="cmd-card">
+  <h4>docker volume create / ls / inspect / rm / prune</h4>
+  <svg width="100%" viewBox="0 0 640 110" role="img"><title>volume management commands</title><desc>Create makes a new named volume. ls lists all. inspect shows details. rm deletes one. prune removes all unused.</desc>
+    <g class="c-green"><rect x="20" y="30" width="100" height="50" rx="8" stroke-width="0.5"/><text class="th" x="70" y="50" text-anchor="middle" dominant-baseline="central">create</text><text class="ts" x="70" y="65" text-anchor="middle" dominant-baseline="central">new volume</text></g>
+    <g class="c-blue"><rect x="134" y="30" width="80" height="50" rx="8" stroke-width="0.5"/><text class="th" x="174" y="50" text-anchor="middle" dominant-baseline="central">ls</text><text class="ts" x="174" y="65" text-anchor="middle" dominant-baseline="central">list all</text></g>
+    <g class="c-purple"><rect x="228" y="30" width="100" height="50" rx="8" stroke-width="0.5"/><text class="th" x="278" y="50" text-anchor="middle" dominant-baseline="central">inspect</text><text class="ts" x="278" y="65" text-anchor="middle" dominant-baseline="central">show details</text></g>
+    <g class="c-amber"><rect x="342" y="30" width="80" height="50" rx="8" stroke-width="0.5"/><text class="th" x="382" y="50" text-anchor="middle" dominant-baseline="central">rm</text><text class="ts" x="382" y="65" text-anchor="middle" dominant-baseline="central">delete one</text></g>
+    <g class="c-red"><rect x="436" y="30" width="100" height="50" rx="8" stroke-width="0.5"/><text class="th" x="486" y="50" text-anchor="middle" dominant-baseline="central">prune</text><text class="ts" x="486" y="65" text-anchor="middle" dominant-baseline="central">remove unused</text></g>
+    <text class="ts" x="548" y="55" dominant-baseline="central">All prefixed:</text>
+    <text class="ts" x="548" y="71" dominant-baseline="central">docker volume</text>
+  </svg>
+</div>
+</div>
+
+<!-- NETWORK -->
+<div class="sec" id="network">
+<h3>Network commands</h3>
+
+<div class="cmd-card">
+  <h4>Custom bridge vs default bridge</h4>
+  <svg width="100%" viewBox="0 0 640 170" role="img"><title>custom bridge enables DNS by container name</title><desc>Default bridge network requires IP addresses. Custom bridge allows containers to reach each other by name via DNS.</desc>
+    <defs><marker id="an" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+    <rect x="20" y="14" width="280" height="148" rx="10" fill="none" stroke="#A32D2D" stroke-width="0.5" stroke-dasharray="4 3"/>
+    <text class="ts" x="36" y="32" dominant-baseline="central" fill="#791F1F">default bridge (no DNS)</text>
+    <g class="c-gray"><rect x="36" y="44" width="80" height="36" rx="6" stroke-width="0.5"/><text class="th" x="76" y="62" text-anchor="middle" dominant-baseline="central">web</text></g>
+    <g class="c-gray"><rect x="36" y="92" width="80" height="36" rx="6" stroke-width="0.5"/><text class="th" x="76" y="110" text-anchor="middle" dominant-baseline="central">db</text></g>
+    <line x1="118" y1="62" x2="200" y2="62" class="arr" marker-end="url(#an)" stroke="#888780"/>
+    <text class="ts" x="160" y="54" text-anchor="middle">172.17.0.3:5432</text>
+    <text class="ts" x="160" y="70" text-anchor="middle">must use IP</text>
+    <line x1="118" y1="110" x2="200" y2="110" class="arr" marker-end="url(#an)" stroke="#888780"/>
+    <text class="ts" x="160" y="103" text-anchor="middle">172.17.0.2</text>
+
+    <rect x="340" y="14" width="280" height="148" rx="10" fill="none" stroke="#3B6D11" stroke-width="0.5" stroke-dasharray="4 3"/>
+    <text class="ts" x="356" y="32" dominant-baseline="central" fill="#27500A">custom bridge (DNS works)</text>
+    <g class="c-green"><rect x="356" y="44" width="80" height="36" rx="6" stroke-width="0.5"/><text class="th" x="396" y="62" text-anchor="middle" dominant-baseline="central">web</text></g>
+    <g class="c-green"><rect x="356" y="92" width="80" height="36" rx="6" stroke-width="0.5"/><text class="th" x="396" y="110" text-anchor="middle" dominant-baseline="central">db</text></g>
+    <line x1="438" y1="62" x2="508" y2="62" class="arr" marker-end="url(#an)" stroke="#3B6D11"/>
+    <text class="ts" x="475" y="53" text-anchor="middle">db:5432</text>
+    <text class="ts" x="475" y="69" text-anchor="middle">name = hostname</text>
+  </svg>
+  <p class="note"><code>docker network create mynet</code> then <code>docker run --network mynet</code> on each container. They can now reach each other by container name.</p>
+</div>
+
+<div class="cmd-card">
+  <h4>docker network ls / create / connect / inspect / rm / prune</h4>
+  <svg width="100%" viewBox="0 0 640 76" role="img"><title>network management commands</title><desc>ls lists networks, create makes a new one, connect attaches a container, inspect shows config, rm removes, prune cleans unused.</desc>
+    <g class="c-blue"><rect x="20" y="16" width="68" height="44" rx="6" stroke-width="0.5"/><text class="th" x="54" y="34" text-anchor="middle" dominant-baseline="central">ls</text><text class="ts" x="54" y="50" text-anchor="middle" dominant-baseline="central">list all</text></g>
+    <g class="c-green"><rect x="98" y="16" width="80" height="44" rx="6" stroke-width="0.5"/><text class="th" x="138" y="34" text-anchor="middle" dominant-baseline="central">create</text><text class="ts" x="138" y="50" text-anchor="middle" dominant-baseline="central">new network</text></g>
+    <g class="c-teal"><rect x="188" y="16" width="88" height="44" rx="6" stroke-width="0.5"/><text class="th" x="232" y="34" text-anchor="middle" dominant-baseline="central">connect</text><text class="ts" x="232" y="50" text-anchor="middle" dominant-baseline="central">attach container</text></g>
+    <g class="c-purple"><rect x="286" y="16" width="88" height="44" rx="6" stroke-width="0.5"/><text class="th" x="330" y="34" text-anchor="middle" dominant-baseline="central">inspect</text><text class="ts" x="330" y="50" text-anchor="middle" dominant-baseline="central">show config</text></g>
+    <g class="c-amber"><rect x="384" y="16" width="68" height="44" rx="6" stroke-width="0.5"/><text class="th" x="418" y="34" text-anchor="middle" dominant-baseline="central">rm</text><text class="ts" x="418" y="50" text-anchor="middle" dominant-baseline="central">remove one</text></g>
+    <g class="c-red"><rect x="462" y="16" width="80" height="44" rx="6" stroke-width="0.5"/><text class="th" x="502" y="34" text-anchor="middle" dominant-baseline="central">prune</text><text class="ts" x="502" y="50" text-anchor="middle" dominant-baseline="central">unused only</text></g>
+    <text class="ts" x="560" y="38" dominant-baseline="central">docker</text>
+    <text class="ts" x="560" y="54" dominant-baseline="central">network ...</text>
+  </svg>
+</div>
+</div>
+
+<!-- REGISTRY -->
+<div class="sec" id="hub">
+<h3>Registry / DockerHub commands</h3>
+
+<div class="cmd-card">
+  <h4>docker pull / push / tag — the full flow</h4>
+  <svg width="100%" viewBox="0 0 640 170" role="img"><title>pull push tag registry flow</title><desc>Local images are tagged with username/name:tag and pushed to DockerHub. Others pull the same image by name.</desc>
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+    <g class="c-gray"><rect x="20" y="65" width="130" height="44" rx="8" stroke-width="0.5"/><text class="th" x="85" y="83" text-anchor="middle" dominant-baseline="central">your machine</text><text class="ts" x="85" y="98" text-anchor="middle" dominant-baseline="central">myapp:v1 (local)</text></g>
+    <line x1="152" y1="87" x2="190" y2="70" class="arr" marker-end="url(#ah)" stroke="#185FA5"/>
+    <text class="ts" x="175" y="62" text-anchor="middle">tag + push</text>
+    <g class="c-blue"><rect x="240" y="30" width="160" height="120" rx="10" stroke-width="0.5"/><text class="th" x="320" y="56" text-anchor="middle" dominant-baseline="central">DockerHub</text><text class="ts" x="320" y="74" text-anchor="middle" dominant-baseline="central">user/myapp:v1</text><text class="ts" x="320" y="91" text-anchor="middle" dominant-baseline="central">user/myapp:latest</text><text class="ts" x="320" y="108" text-anchor="middle" dominant-baseline="central">nginx:1.25</text><text class="ts" x="320" y="125" text-anchor="middle" dominant-baseline="central">postgres:15</text></g>
+    <line x1="402" y1="70" x2="440" y2="90" class="arr" marker-end="url(#ah)" stroke="#3B6D11"/>
+    <text class="ts" x="432" y="62" text-anchor="middle">pull</text>
+    <g class="c-gray"><rect x="442" y="65" width="150" height="44" rx="8" stroke-width="0.5"/><text class="th" x="517" y="83" text-anchor="middle" dominant-baseline="central">prod server</text><text class="ts" x="517" y="98" text-anchor="middle" dominant-baseline="central">pulls + runs image</text></g>
+    <text class="ts" x="85" y="125" text-anchor="middle">docker tag myapp:v1</text>
+    <text class="ts" x="85" y="140" text-anchor="middle">user/myapp:v1</text>
+    <text class="ts" x="85" y="156" text-anchor="middle">docker push user/myapp:v1</text>
+  </svg>
+</div>
+
+<div class="cmd-card">
+  <h4>docker login / logout / search</h4>
+  <svg width="100%" viewBox="0 0 640 90" role="img"><title>docker login logout search</title><desc>login stores credentials, logout removes them, search queries DockerHub for public images.</desc>
+    <g class="c-green"><rect x="20" y="22" width="130" height="48" rx="8" stroke-width="0.5"/><text class="th" x="85" y="42" text-anchor="middle" dominant-baseline="central">docker login</text><text class="ts" x="85" y="58" text-anchor="middle" dominant-baseline="central">stores credentials</text></g>
+    <g class="c-amber"><rect x="164" y="22" width="130" height="48" rx="8" stroke-width="0.5"/><text class="th" x="229" y="42" text-anchor="middle" dominant-baseline="central">docker logout</text><text class="ts" x="229" y="58" text-anchor="middle" dominant-baseline="central">removes credentials</text></g>
+    <g class="c-purple"><rect x="308" y="22" width="170" height="48" rx="8" stroke-width="0.5"/><text class="th" x="393" y="42" text-anchor="middle" dominant-baseline="central">docker search nginx</text><text class="ts" x="393" y="58" text-anchor="middle" dominant-baseline="central">find public images on Hub</text></g>
+  </svg>
+</div>
+</div>
+
+<!-- LIFECYCLE FULL -->
+<div class="sec" id="lifecycle">
+<h3>Full container lifecycle — end to end</h3>
+
+<div class="cmd-card">
+  <h4>From Dockerfile to running container to cleanup</h4>
+  <svg width="100%" viewBox="0 0 640 400" role="img"><title>full Docker lifecycle from Dockerfile to cleanup</title><desc>Step by step: write Dockerfile, build image, run container, debug with exec and logs, stop, remove container, remove image.</desc>
+    <defs><marker id="alf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+    <g class="c-gray"><rect x="220" y="20" width="200" height="44" rx="8" stroke-width="0.5"/><text class="th" x="320" y="38" text-anchor="middle" dominant-baseline="central">Dockerfile</text><text class="ts" x="320" y="54" text-anchor="middle" dominant-baseline="central">write instructions</text></g>
+    <line x1="320" y1="66" x2="320" y2="100" class="arr" marker-end="url(#alf)" stroke="#185FA5"/>
+    <text class="ts" x="340" y="86" dominant-baseline="central">docker build -t app:v1 .</text>
+    <g class="c-blue"><rect x="220" y="102" width="200" height="44" rx="8" stroke-width="0.5"/><text class="th" x="320" y="120" text-anchor="middle" dominant-baseline="central">Image: app:v1</text><text class="ts" x="320" y="136" text-anchor="middle" dominant-baseline="central">stored locally</text></g>
+    <line x1="320" y1="148" x2="320" y2="182" class="arr" marker-end="url(#alf)" stroke="#185FA5"/>
+    <text class="ts" x="340" y="168" dominant-baseline="central">docker run -d -p 8080:80 app:v1</text>
+    <g class="c-green"><rect x="220" y="184" width="200" height="44" rx="8" stroke-width="0.5"/><text class="th" x="320" y="202" text-anchor="middle" dominant-baseline="central">Container: running</text><text class="ts" x="320" y="218" text-anchor="middle" dominant-baseline="central">serving on port 8080</text></g>
+    <line x1="222" y1="206" x2="80" y2="206" class="arr" marker-end="url(#alf)" stroke="#534AB7"/>
+    <g class="c-purple"><rect x="20" y="184" width="58" height="44" rx="6" stroke-width="0.5"/><text class="th" x="49" y="202" text-anchor="middle" dominant-baseline="central">logs</text><text class="ts" x="49" y="218" text-anchor="middle" dominant-baseline="central">debug</text></g>
+    <line x1="420" y1="206" x2="560" y2="206" class="arr" marker-end="url(#alf)" stroke="#534AB7"/>
+    <g class="c-purple"><rect x="562" y="184" width="58" height="44" rx="6" stroke-width="0.5"/><text class="th" x="591" y="202" text-anchor="middle" dominant-baseline="central">exec</text><text class="ts" x="591" y="218" text-anchor="middle" dominant-baseline="central">shell</text></g>
+    <line x1="320" y1="230" x2="320" y2="264" class="arr" marker-end="url(#alf)" stroke="#854F0B"/>
+    <text class="ts" x="340" y="250" dominant-baseline="central">docker stop myapp</text>
+    <g class="c-amber"><rect x="220" y="266" width="200" height="44" rx="8" stroke-width="0.5"/><text class="th" x="320" y="284" text-anchor="middle" dominant-baseline="central">Container: stopped</text><text class="ts" x="320" y="300" text-anchor="middle" dominant-baseline="central">still on disk</text></g>
+    <line x1="320" y1="312" x2="320" y2="346" class="arr" marker-end="url(#alf)" stroke="#A32D2D"/>
+    <text class="ts" x="340" y="332" dominant-baseline="central">docker rm myapp</text>
+    <g class="c-red"><rect x="220" y="348" width="200" height="44" rx="8" stroke-width="0.5"/><text class="th" x="320" y="366" text-anchor="middle" dominant-baseline="central">Container: removed</text><text class="ts" x="320" y="382" text-anchor="middle" dominant-baseline="central">docker rmi to remove image</text></g>
+  </svg>
+</div>
+
+<div class="cmd-card">
+  <h4>docker system prune — clean everything</h4>
+  <svg width="100%" viewBox="0 0 640 100" role="img"><title>docker system prune removes unused resources</title><desc>system prune removes stopped containers, dangling images, unused networks, and optionally all unused images and volumes.</desc>
+    <defs><marker id="asp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+    <g class="c-amber"><rect x="20" y="28" width="130" height="44" rx="6" stroke-width="0.5"/><text class="th" x="85" y="46" text-anchor="middle" dominant-baseline="central">stopped containers</text><text class="ts" x="85" y="62" text-anchor="middle" dominant-baseline="central">dangling images</text></g>
+    <g class="c-amber"><rect x="164" y="28" width="130" height="44" rx="6" stroke-width="0.5"/><text class="th" x="229" y="46" text-anchor="middle" dominant-baseline="central">unused networks</text><text class="ts" x="229" y="62" text-anchor="middle" dominant-baseline="central">build cache</text></g>
+    <line x1="296" y1="50" x2="334" y2="50" class="arr" marker-end="url(#asp)" stroke="#A32D2D"/>
+    <g class="c-red"><rect x="336" y="28" width="140" height="44" rx="8" stroke-width="0.5"/><text class="th" x="406" y="42" text-anchor="middle" dominant-baseline="central">docker system prune</text><text class="ts" x="406" y="58" text-anchor="middle" dominant-baseline="central">all gone, disk freed</text></g>
+    <text class="ts" x="500" y="40" dominant-baseline="central">add -a to also</text>
+    <text class="ts" x="500" y="56" dominant-baseline="central">remove unused images</text>
+    <text class="ts" x="500" y="72" dominant-baseline="central">add --volumes too</text>
+  </svg>
+</div>
+</div>
+
+<style>
+/* ================= GOOGLE FONTS ================= */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap');
+
+/* ================= DESIGN SYSTEM ================= */
+:root{
+  --color-bg:#0f172a;
+  --color-card:#111827;
+  --color-soft:#020617;
+
+  --color-text:#e5e7eb;
+  --color-sub:#9ca3af;
+
+  --color-border:#1f2937;
+  --color-border-soft:#374151;
+
+  --color-accent:#3b82f6;
+
+  --font-sans:'Inter',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+
+  --shadow:0 2px 8px rgba(0,0,0,0.25);
+}
+
+/* LIGHT MODE */
+@media (prefers-color-scheme: light){
+  :root{
+    --color-bg:#f8fafc;
+    --color-card:#ffffff;
+    --color-soft:#f1f5f9;
+
+    --color-text:#0f172a;
+    --color-sub:#475569;
+
+    --color-border:#e2e8f0;
+    --color-border-soft:#e5e7eb;
+  }
+}
+
+/* ================= GLOBAL ================= */
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  transition:background .2s,color .2s,border .2s;
+}
+
+body{
+  font-family:var(--font-sans);
+  font-size:14px;
+  background:var(--color-bg);
+  color:var(--color-text);
+
+  max-width:1100px;
+  margin:auto;
+  padding:28px 20px 60px;
+
+  line-height:1.6;
+}
+
+/* ================= HEADER ================= */
+h3{
+  font-size:16px;
+  font-weight:600;
+  margin-bottom:16px;
+}
+
+/* ================= NAV ================= */
+.nav{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:24px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--color-border);
+}
+
+.nb{
+  padding:6px 14px;
+  border:1px solid var(--color-border-soft);
+  border-radius:999px;
+  cursor:pointer;
+  font-size:12px;
+
+  background:var(--color-card);
+  color:var(--color-sub);
+}
+
+.nb:hover{
+  border-color:var(--color-accent);
+  color:var(--color-text);
+}
+
+.nb.on{
+  background:var(--color-accent);
+  border-color:var(--color-accent);
+  color:#fff;
+}
+
+/* ================= SECTION ================= */
+.sec{display:none;}
+.sec.on{display:block;}
+
+/* ================= CARD ================= */
+.cmd-card{
+  background:var(--color-card);
+  border:1px solid var(--color-border-soft);
+  border-radius:14px;
+
+  padding:16px 18px;
+  margin-bottom:18px;
+
+  box-shadow:var(--shadow);
+}
+
+.cmd-card h4{
+  font-size:13px;
+  font-weight:500;
+  margin-bottom:12px;
+  color:var(--color-sub);
+}
+
+/* ================= CODE ================= */
+code{
+  font-family:var(--font-mono);
+  font-size:12px;
+  background:var(--color-soft);
+  padding:3px 7px;
+  border-radius:6px;
+}
+
+/* ================= NOTES ================= */
+p.note{
+  font-size:12px;
+  color:var(--color-sub);
+  margin-top:10px;
+  line-height:1.5;
+}
+
+/* ================= SVG TEXT FIX ================= */
+.ts{
+  font-size:11px;
+  fill:var(--color-sub);
+}
+
+.th{
+  font-size:12px;
+  font-weight:500;
+  fill:var(--color-text);
+}
+
+/* ================= SVG COLORS ================= */
+.c-blue rect{fill:#1d4ed8;fill-opacity:.15;stroke:#3b82f6}
+.c-green rect{fill:#059669;fill-opacity:.15;stroke:#10b981}
+.c-amber rect{fill:#d97706;fill-opacity:.15;stroke:#f59e0b}
+.c-red rect{fill:#dc2626;fill-opacity:.15;stroke:#ef4444}
+.c-purple rect{fill:#7c3aed;fill-opacity:.15;stroke:#8b5cf6}
+.c-teal rect{fill:#0d9488;fill-opacity:.15;stroke:#14b8a6}
+.c-gray rect{fill:#6b7280;fill-opacity:.15;stroke:#9ca3af}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width:768px){
+  body{
+    padding:18px;
+  }
+}
+</style>
+
+<script>
+function show(id,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+}
+</script>

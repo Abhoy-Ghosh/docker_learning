@@ -1,0 +1,1059 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Sora:wght@400;500;600&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--font:'Sora',sans-serif;--mono:'JetBrains Mono',monospace;}
+
+body{font-family:var(--font);font-size:14px;line-height:1.6;color:var(--color-text-primary);background:transparent;}
+
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px;padding-bottom:14px;border-bottom:0.5px solid var(--color-border-tertiary);}
+.nav-btn{padding:5px 12px;border:0.5px solid var(--color-border-tertiary);border-radius:20px;cursor:pointer;font-size:12px;font-family:var(--font);background:var(--color-background-secondary);color:var(--color-text-secondary);transition:all .15s;}
+.nav-btn:hover{border-color:var(--color-border-secondary);color:var(--color-text-primary);}
+.nav-btn.active{background:#185FA5;border-color:#185FA5;color:#fff;}
+
+.section{display:none;}
+.section.active{display:block;}
+
+h2{font-size:18px;font-weight:600;margin-bottom:16px;color:var(--color-text-primary);}
+h3{font-size:14px;font-weight:500;margin-bottom:10px;color:var(--color-text-primary);}
+
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:12px;padding:16px;margin-bottom:12px;}
+.card-blue{border-left:3px solid #185FA5;}
+.card-teal{border-left:3px solid #0F6E56;}
+.card-amber{border-left:3px solid #854F0B;}
+.card-red{border-left:3px solid #A32D2D;}
+.card-purple{border-left:3px solid #534AB7;}
+.card-green{border-left:3px solid #3B6D11;}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+
+.badge{display:inline-block;font-size:11px;font-weight:500;padding:2px 8px;border-radius:10px;margin-right:4px;margin-bottom:4px;}
+.badge-blue{background:#E6F1FB;color:#0C447C;}
+.badge-green{background:#EAF3DE;color:#27500A;}
+.badge-amber{background:#FAEEDA;color:#633806;}
+.badge-red{background:#FCEBEB;color:#791F1F;}
+.badge-purple{background:#EEEDFE;color:#3C3489;}
+.badge-gray{background:#F1EFE8;color:#444441;}
+
+@media(prefers-color-scheme:dark){
+.badge-blue{background:#0C447C;color:#B5D4F4;}
+.badge-green{background:#27500A;color:#C0DD97;}
+.badge-amber{background:#633806;color:#FAC775;}
+.badge-red{background:#791F1F;color:#F7C1C1;}
+.badge-purple{background:#3C3489;color:#CECBF6;}
+.badge-gray{background:#444441;color:#D3D1C7;}
+}
+
+code{font-family:var(--mono);font-size:12px;background:var(--color-background-secondary);padding:2px 6px;border-radius:4px;color:var(--color-text-primary);}
+
+.code-block{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:8px;padding:12px 14px;font-family:var(--mono);font-size:12px;line-height:1.7;margin-bottom:10px;overflow-x:auto;white-space:pre;}
+
+.cmd-row{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.cmd-row:last-child{border-bottom:none;}
+.cmd-label{font-size:12px;color:var(--color-text-secondary);min-width:160px;flex-shrink:0;}
+.cmd-code{font-family:var(--mono);font-size:12px;color:var(--color-text-primary);}
+
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0;}
+.flow-box{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:8px;padding:8px 12px;font-size:13px;font-weight:500;text-align:center;}
+.flow-arrow{color:var(--color-text-secondary);font-size:16px;}
+
+.table{width:100%;border-collapse:collapse;font-size:13px;}
+.table th{font-weight:500;text-align:left;padding:8px 10px;background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary);}
+.table td{padding:8px 10px;border-bottom:0.5px solid var(--color-border-tertiary);vertical-align:top;}
+.table tr:last-child td{border-bottom:none;}
+
+.tip{background:var(--color-background-info);border:0.5px solid var(--color-border-info);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-text-info);margin-top:10px;}
+.warn{background:var(--color-background-warning);border:0.5px solid var(--color-border-warning);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-text-warning);margin-top:10px;}
+
+p{margin-bottom:8px;font-size:13px;color:var(--color-text-secondary);}
+ul{margin:6px 0 10px 18px;}
+ul li{font-size:13px;margin-bottom:4px;color:var(--color-text-secondary);}
+
+.df-line{display:flex;gap:10px;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.df-line:last-child{border-bottom:none;}
+.df-instr{font-family:var(--mono);font-weight:500;font-size:12px;color:#185FA5;min-width:80px;}
+.df-desc{font-size:12px;color:var(--color-text-secondary);}
+
+.section-header{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.section-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+</style>
+
+<div style="padding:4px 0 20px;">
+  <div style="font-size:22px;font-weight:600;margin-bottom:4px;">Docker — Complete Reference</div>
+  <p style="font-size:13px;color:var(--color-text-secondary);margin:0;">Everything you need to go from zero to production-ready</p>
+</div>
+
+<div class="nav">
+  <button class="nav-btn active" onclick="show('fundamentals',this)">Fundamentals</button>
+  <button class="nav-btn" onclick="show('architecture',this)">Architecture</button>
+  <button class="nav-btn" onclick="show('dockerfile',this)">Dockerfile</button>
+  <button class="nav-btn" onclick="show('commands',this)">Commands</button>
+  <button class="nav-btn" onclick="show('networking',this)">Networking</button>
+  <button class="nav-btn" onclick="show('volumes',this)">Volumes</button>
+  <button class="nav-btn" onclick="show('compose',this)">Compose</button>
+  <button class="nav-btn" onclick="show('workflow',this)">Workflow</button>
+  <button class="nav-btn" onclick="show('advanced',this)">Advanced</button>
+</div>
+
+<!-- FUNDAMENTALS -->
+<div class="section active" id="fundamentals">
+  <h2>Fundamentals</h2>
+
+  <div class="card card-blue">
+    <h3>What is Docker?</h3>
+    <p>A platform to <strong style="color:var(--color-text-primary)">build, ship, and run</strong> containerised applications. It packages code + dependencies into a portable unit that runs identically everywhere — your laptop, CI server, or cloud.</p>
+    <div class="flow">
+      <div class="flow-box">Write code</div><div class="flow-arrow">→</div>
+      <div class="flow-box">Dockerise</div><div class="flow-arrow">→</div>
+      <div class="flow-box">Build image</div><div class="flow-arrow">→</div>
+      <div class="flow-box">Push to registry</div><div class="flow-arrow">→</div>
+      <div class="flow-box">Run anywhere</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card card-teal">
+      <h3>Problem it solves</h3>
+      <ul>
+        <li>"Works on my machine" — version mismatches</li>
+        <li>OS-specific CLI errors</li>
+        <li>Manual dependency installation</li>
+        <li>Inconsistent dev/prod environments</li>
+        <li>Scaling & resource conflicts</li>
+      </ul>
+    </div>
+    <div class="card card-amber">
+      <h3>Key benefits</h3>
+      <ul>
+        <li><strong style="color:var(--color-text-primary)">Consistency</strong> — same env everywhere</li>
+        <li><strong style="color:var(--color-text-primary)">Isolation</strong> — no dependency clashes</li>
+        <li><strong style="color:var(--color-text-primary)">Scalability</strong> — spin up instances fast</li>
+        <li><strong style="color:var(--color-text-primary)">Portability</strong> — runs on any OS</li>
+        <li><strong style="color:var(--color-text-primary)">Speed</strong> — containers start in ms</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid3">
+    <div class="card card-blue">
+      <h3>Docker Image</h3>
+      <p>A <em>static, read-only</em> snapshot. Blueprint used to create containers. Layered architecture — each instruction adds a layer.</p>
+      <div><span class="badge badge-blue">Static</span><span class="badge badge-blue">Immutable</span><span class="badge badge-blue">Layered</span></div>
+    </div>
+    <div class="card card-teal">
+      <h3>Docker Container</h3>
+      <p>A <em>running instance</em> of an image. Isolated, lightweight process with its own filesystem, networking, and process space.</p>
+      <div><span class="badge badge-green">Running</span><span class="badge badge-green">Isolated</span><span class="badge badge-green">Ephemeral</span></div>
+    </div>
+    <div class="card card-amber">
+      <h3>Docker Registry</h3>
+      <p>Storage for images. Docker Hub is the default public registry. Private registries include AWS ECR, GCR, ACR.</p>
+      <div><span class="badge badge-amber">Hub</span><span class="badge badge-amber">ECR</span><span class="badge badge-amber">GCR</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Container vs VM</h3>
+    <table class="table">
+      <thead><tr><th>Feature</th><th>Container</th><th>Virtual Machine</th></tr></thead>
+      <tbody>
+        <tr><td>Boot time</td><td><span class="badge badge-green">Milliseconds</span></td><td><span class="badge badge-red">Minutes</span></td></tr>
+        <tr><td>Size</td><td><span class="badge badge-green">MBs</span></td><td><span class="badge badge-red">GBs</span></td></tr>
+        <tr><td>OS</td><td>Shares host kernel</td><td>Full OS per VM</td></tr>
+        <tr><td>Isolation</td><td>Process-level</td><td>Hardware-level</td></tr>
+        <tr><td>Overhead</td><td>Very low</td><td>High</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ARCHITECTURE -->
+<div class="section" id="architecture">
+  <h2>Docker Architecture</h2>
+
+  <div class="card card-blue">
+    <h3>Docker Engine — 3 Components</h3>
+    <div style="margin-top:8px;">
+      <div class="cmd-row">
+        <div class="cmd-label"><code>Docker Daemon (dockerd)</code></div>
+        <div class="cmd-code" style="font-family:var(--font);font-size:13px;color:var(--color-text-secondary);">Background service on host. Manages images, containers, networks, volumes. Listens for API requests.</div>
+      </div>
+      <div class="cmd-row">
+        <div class="cmd-label"><code>Docker CLI (docker)</code></div>
+        <div class="cmd-code" style="font-family:var(--font);font-size:13px;color:var(--color-text-secondary);">User-facing command line tool. Sends commands to daemon via REST API.</div>
+      </div>
+      <div class="cmd-row">
+        <div class="cmd-label"><code>REST API</code></div>
+        <div class="cmd-code" style="font-family:var(--font);font-size:13px;color:var(--color-text-secondary);">Bridge between CLI and daemon. Enables programmatic control of Docker.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-teal">
+    <h3>Docker Image Layers</h3>
+    <p>Each Dockerfile instruction creates an immutable layer. Layers are cached and shared across images — huge efficiency gain.</p>
+    <div class="code-block">FROM ubuntu:22.04       ← Layer 1 (base OS)
+RUN apt-get install...  ← Layer 2 (dependencies)
+COPY . /app             ← Layer 3 (app code)
+CMD ["python","app.py"] ← Layer 4 (config)</div>
+    <div class="tip">Layers are cached. If Layer 2 hasn't changed, Docker reuses it. Put rarely-changing instructions early in the Dockerfile to maximise cache hits.</div>
+  </div>
+
+  <div class="card card-amber">
+    <h3>Image Lifecycle</h3>
+    <div class="flow">
+      <div class="flow-box" style="font-size:12px;">Dockerfile</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box" style="font-size:12px;">docker build</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box" style="font-size:12px;">Image (local)</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box" style="font-size:12px;">docker push</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box" style="font-size:12px;">Registry</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box" style="font-size:12px;">docker pull</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box" style="font-size:12px;">docker run</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box" style="font-size:12px;">Container</div>
+    </div>
+  </div>
+
+  <div class="card card-purple">
+    <h3>Image naming convention</h3>
+    <div class="code-block">username/image_name:tag
+     ↑           ↑        ↑
+  DockerHub   repo name  version
+
+Examples:
+  python:3.11-slim
+  nginx:latest
+  myuser/myapp:v2.1.0</div>
+  </div>
+</div>
+
+<!-- DOCKERFILE -->
+<div class="section" id="dockerfile">
+  <h2>Dockerfile Reference</h2>
+
+  <div class="card card-blue">
+    <h3>All instructions</h3>
+    <div style="margin-top:4px;">
+      <div class="df-line"><span class="df-instr">FROM</span><span class="df-desc">Base image to build on. Must be first instruction. <code>FROM python:3.11-slim</code></span></div>
+      <div class="df-line"><span class="df-instr">WORKDIR</span><span class="df-desc">Set working directory for subsequent instructions. Creates it if absent. <code>WORKDIR /app</code></span></div>
+      <div class="df-line"><span class="df-instr">COPY</span><span class="df-desc">Copy files from host to image. <code>COPY . /app</code> or <code>COPY requirements.txt .</code></span></div>
+      <div class="df-line"><span class="df-instr">ADD</span><span class="df-desc">Like COPY but also extracts tarballs and supports URLs. Prefer COPY unless you need these extras.</span></div>
+      <div class="df-line"><span class="df-instr">RUN</span><span class="df-desc">Execute a command during build (creates a new layer). <code>RUN pip install -r requirements.txt</code></span></div>
+      <div class="df-line"><span class="df-instr">CMD</span><span class="df-desc">Default command when container starts. Can be overridden at runtime. <code>CMD ["python","app.py"]</code></span></div>
+      <div class="df-line"><span class="df-instr">ENTRYPOINT</span><span class="df-desc">Like CMD but harder to override — always runs. Used with CMD for default args. <code>ENTRYPOINT ["gunicorn"]</code></span></div>
+      <div class="df-line"><span class="df-instr">ENV</span><span class="df-desc">Set environment variables. <code>ENV NODE_ENV=production</code></span></div>
+      <div class="df-line"><span class="df-instr">ARG</span><span class="df-desc">Build-time variable (not available at runtime). <code>ARG VERSION=1.0</code></span></div>
+      <div class="df-line"><span class="df-instr">EXPOSE</span><span class="df-desc">Document which port the app uses. Doesn't actually publish it. <code>EXPOSE 8080</code></span></div>
+      <div class="df-line"><span class="df-instr">VOLUME</span><span class="df-desc">Create a mount point for persistent data. <code>VOLUME ["/data"]</code></span></div>
+      <div class="df-line"><span class="df-instr">LABEL</span><span class="df-desc">Add metadata to image. <code>LABEL version="1.0" maintainer="you@email.com"</code></span></div>
+      <div class="df-line"><span class="df-instr">USER</span><span class="df-desc">Set user for subsequent instructions. Security best practice — don't run as root. <code>USER appuser</code></span></div>
+      <div class="df-line"><span class="df-instr">HEALTHCHECK</span><span class="df-desc">Command Docker runs to check if container is healthy. <code>HEALTHCHECK CMD curl -f http://localhost/ || exit 1</code></span></div>
+      <div class="df-line"><span class="df-instr">ONBUILD</span><span class="df-desc">Trigger instruction for child images built from this image.</span></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card card-teal">
+      <h3>CMD vs ENTRYPOINT</h3>
+      <div class="code-block" style="font-size:11px;"># CMD only — overrideable
+CMD ["python", "app.py"]
+# docker run img echo hi → runs "echo hi"
+
+# ENTRYPOINT only — always runs
+ENTRYPOINT ["python"]
+# docker run img app.py → runs "python app.py"
+
+# Both — ENTRYPOINT fixed, CMD = default args
+ENTRYPOINT ["python"]
+CMD ["app.py"]
+# docker run img other.py → "python other.py"</div>
+    </div>
+    <div class="card card-amber">
+      <h3>Shell vs Exec form</h3>
+      <div class="code-block" style="font-size:11px;"># Shell form (runs in /bin/sh -c)
+# Signals NOT forwarded to process
+CMD python app.py
+
+# Exec form (recommended)
+# Signals ARE forwarded properly
+CMD ["python", "app.py"]
+
+# Use exec form for CMD and ENTRYPOINT
+# Use shell form for RUN when piping</div>
+    </div>
+  </div>
+
+  <div class="card card-green">
+    <h3>Production-ready Python example</h3>
+    <div class="code-block" style="font-size:11px;"># --- Stage 1: build ---
+FROM python:3.11-slim AS builder
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir --user -r requirements.txt
+
+# --- Stage 2: final image (smaller) ---
+FROM python:3.11-slim
+WORKDIR /app
+COPY --from=builder /root/.local /root/.local
+COPY . .
+ENV PATH=/root/.local/bin:$PATH
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+EXPOSE 8000
+USER nobody                        # don't run as root
+HEALTHCHECK --interval=30s --timeout=5s \
+  CMD curl -f http://localhost:8000/health || exit 1
+CMD ["gunicorn","--bind","0.0.0.0:8000","app:app"]</div>
+    <div class="tip">Multi-stage builds drastically reduce final image size. Build tools and deps used only at build time stay in the builder stage.</div>
+  </div>
+
+  <div class="card card-purple">
+    <h3>Dockerfile best practices</h3>
+    <ul>
+      <li>Use <code>-slim</code> or <code>-alpine</code> base images to reduce size</li>
+      <li>Combine RUN commands with <code>&&</code> to reduce layers</li>
+      <li>Copy <code>requirements.txt</code> before code — leverage layer cache</li>
+      <li>Use <code>.dockerignore</code> to exclude node_modules, .git, etc.</li>
+      <li>Never hardcode secrets — use ENV vars or secrets management</li>
+      <li>Use multi-stage builds for compiled languages</li>
+      <li>Set a non-root USER for security</li>
+      <li>Pin image versions: <code>FROM python:3.11.6-slim</code> not <code>:latest</code></li>
+    </ul>
+  </div>
+</div>
+
+<!-- COMMANDS -->
+<div class="section" id="commands">
+  <h2>Docker Commands</h2>
+
+  <div class="card card-blue">
+    <h3>Images</h3>
+    <div class="cmd-row"><div class="cmd-label">List images</div><div class="cmd-code">docker images</div></div>
+    <div class="cmd-row"><div class="cmd-label">Pull image</div><div class="cmd-code">docker pull &lt;image&gt;[:tag]</div></div>
+    <div class="cmd-row"><div class="cmd-label">Build image</div><div class="cmd-code">docker build -t &lt;name&gt;:&lt;tag&gt; .</div></div>
+    <div class="cmd-row"><div class="cmd-label">Build (no cache)</div><div class="cmd-code">docker build --no-cache -t &lt;name&gt; .</div></div>
+    <div class="cmd-row"><div class="cmd-label">Delete image</div><div class="cmd-code">docker rmi &lt;image&gt;</div></div>
+    <div class="cmd-row"><div class="cmd-label">Remove unused</div><div class="cmd-code">docker image prune</div></div>
+    <div class="cmd-row"><div class="cmd-label">Inspect image</div><div class="cmd-code">docker inspect &lt;image&gt;</div></div>
+    <div class="cmd-row"><div class="cmd-label">Image history</div><div class="cmd-code">docker history &lt;image&gt;</div></div>
+    <div class="cmd-row"><div class="cmd-label">Save to file</div><div class="cmd-code">docker save &lt;image&gt; &gt; img.tar</div></div>
+    <div class="cmd-row"><div class="cmd-label">Load from file</div><div class="cmd-code">docker load &lt; img.tar</div></div>
+  </div>
+
+  <div class="card card-teal">
+    <h3>Containers — lifecycle</h3>
+    <div class="cmd-row"><div class="cmd-label">Run (basic)</div><div class="cmd-code">docker run &lt;image&gt;</div></div>
+    <div class="cmd-row"><div class="cmd-label">Run detached</div><div class="cmd-code">docker run -d &lt;image&gt;</div></div>
+    <div class="cmd-row"><div class="cmd-label">Run interactive</div><div class="cmd-code">docker run -it &lt;image&gt; /bin/bash</div></div>
+    <div class="cmd-row"><div class="cmd-label">Run with name</div><div class="cmd-code">docker run --name myapp &lt;image&gt;</div></div>
+    <div class="cmd-row"><div class="cmd-label">Run with port</div><div class="cmd-code">docker run -p 8080:80 &lt;image&gt;</div></div>
+    <div class="cmd-row"><div class="cmd-label">Run with env var</div><div class="cmd-code">docker run -e DB_URL=... &lt;image&gt;</div></div>
+    <div class="cmd-row"><div class="cmd-label">Run with volume</div><div class="cmd-code">docker run -v mydata:/app/data &lt;image&gt;</div></div>
+    <div class="cmd-row"><div class="cmd-label">Auto-remove on stop</div><div class="cmd-code">docker run --rm &lt;image&gt;</div></div>
+    <div class="cmd-row"><div class="cmd-label">Start / stop</div><div class="cmd-code">docker start|stop &lt;container&gt;</div></div>
+    <div class="cmd-row"><div class="cmd-label">Restart</div><div class="cmd-code">docker restart &lt;container&gt;</div></div>
+    <div class="cmd-row"><div class="cmd-label">Pause / unpause</div><div class="cmd-code">docker pause|unpause &lt;container&gt;</div></div>
+    <div class="cmd-row"><div class="cmd-label">Delete container</div><div class="cmd-code">docker rm &lt;container&gt;</div></div>
+    <div class="cmd-row"><div class="cmd-label">Force delete</div><div class="cmd-code">docker rm -f &lt;container&gt;</div></div>
+  </div>
+
+  <div class="card card-amber">
+    <h3>Containers — inspection & debug</h3>
+    <div class="cmd-row"><div class="cmd-label">List running</div><div class="cmd-code">docker ps</div></div>
+    <div class="cmd-row"><div class="cmd-label">List all</div><div class="cmd-code">docker ps -a</div></div>
+    <div class="cmd-row"><div class="cmd-label">View logs</div><div class="cmd-code">docker logs &lt;container&gt;</div></div>
+    <div class="cmd-row"><div class="cmd-label">Follow logs</div><div class="cmd-code">docker logs -f &lt;container&gt;</div></div>
+    <div class="cmd-row"><div class="cmd-label">Shell into running</div><div class="cmd-code">docker exec -it &lt;container&gt; /bin/bash</div></div>
+    <div class="cmd-row"><div class="cmd-label">Run command inside</div><div class="cmd-code">docker exec &lt;container&gt; &lt;cmd&gt;</div></div>
+    <div class="cmd-row"><div class="cmd-label">Inspect container</div><div class="cmd-code">docker inspect &lt;container&gt;</div></div>
+    <div class="cmd-row"><div class="cmd-label">Resource usage</div><div class="cmd-code">docker stats</div></div>
+    <div class="cmd-row"><div class="cmd-label">Running processes</div><div class="cmd-code">docker top &lt;container&gt;</div></div>
+    <div class="cmd-row"><div class="cmd-label">Copy file from container</div><div class="cmd-code">docker cp &lt;container&gt;:/path ./local</div></div>
+    <div class="cmd-row"><div class="cmd-label">Port mappings</div><div class="cmd-code">docker port &lt;container&gt;</div></div>
+    <div class="cmd-row"><div class="cmd-label">Diff from image</div><div class="cmd-code">docker diff &lt;container&gt;</div></div>
+  </div>
+
+  <div class="card card-purple">
+    <h3>DockerHub & system</h3>
+    <div class="cmd-row"><div class="cmd-label">Login</div><div class="cmd-code">docker login</div></div>
+    <div class="cmd-row"><div class="cmd-label">Logout</div><div class="cmd-code">docker logout</div></div>
+    <div class="cmd-row"><div class="cmd-label">Push image</div><div class="cmd-code">docker push &lt;user&gt;/&lt;image&gt;:&lt;tag&gt;</div></div>
+    <div class="cmd-row"><div class="cmd-label">Search hub</div><div class="cmd-code">docker search &lt;term&gt;</div></div>
+    <div class="cmd-row"><div class="cmd-label">Tag image</div><div class="cmd-code">docker tag &lt;src&gt; &lt;user&gt;/&lt;image&gt;:tag</div></div>
+    <div class="cmd-row"><div class="cmd-label">System info</div><div class="cmd-code">docker info</div></div>
+    <div class="cmd-row"><div class="cmd-label">Version</div><div class="cmd-code">docker version</div></div>
+    <div class="cmd-row"><div class="cmd-label">Disk usage</div><div class="cmd-code">docker system df</div></div>
+    <div class="cmd-row"><div class="cmd-label">Remove everything unused</div><div class="cmd-code">docker system prune -a</div></div>
+  </div>
+</div>
+
+<!-- NETWORKING -->
+<div class="section" id="networking">
+  <h2>Docker Networking</h2>
+
+  <div class="card card-blue">
+    <h3>Network drivers</h3>
+    <table class="table">
+      <thead><tr><th>Driver</th><th>Description</th><th>Use case</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="badge badge-blue">bridge</span></td>
+          <td>Default. Creates a virtual network. Containers on same bridge talk via name.</td>
+          <td>Multi-container apps on single host</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-green">host</span></td>
+          <td>Container shares host's network namespace. No isolation.</td>
+          <td>High-performance apps, avoid port mapping</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-gray">none</span></td>
+          <td>No networking. Container completely isolated.</td>
+          <td>Batch jobs, security-sensitive tasks</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-amber">overlay</span></td>
+          <td>Spans multiple Docker hosts. Used with Docker Swarm.</td>
+          <td>Distributed/clustered applications</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-purple">macvlan</span></td>
+          <td>Assign MAC address to container — appears as physical device.</td>
+          <td>Legacy apps expecting direct network access</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid2">
+    <div class="card card-teal">
+      <h3>Port mapping</h3>
+      <p>Syntax: <code>-p host_port:container_port</code></p>
+      <div class="code-block" style="font-size:11px;"># Map port 80 in container → 8080 on host
+docker run -p 8080:80 nginx
+
+# Bind to specific interface
+docker run -p 127.0.0.1:8080:80 nginx
+
+# Random host port
+docker run -p 80 nginx
+
+# Multiple ports
+docker run -p 80:80 -p 443:443 nginx
+
+# Expose all declared ports (random)
+docker run -P nginx</div>
+    </div>
+    <div class="card card-amber">
+      <h3>Network commands</h3>
+      <div class="cmd-row"><div class="cmd-label">List networks</div><div class="cmd-code">docker network ls</div></div>
+      <div class="cmd-row"><div class="cmd-label">Create</div><div class="cmd-code">docker network create &lt;name&gt;</div></div>
+      <div class="cmd-row"><div class="cmd-label">Create bridge</div><div class="cmd-code">docker network create --driver bridge mynet</div></div>
+      <div class="cmd-row"><div class="cmd-label">Connect container</div><div class="cmd-code">docker network connect &lt;net&gt; &lt;container&gt;</div></div>
+      <div class="cmd-row"><div class="cmd-label">Disconnect</div><div class="cmd-code">docker network disconnect &lt;net&gt; &lt;container&gt;</div></div>
+      <div class="cmd-row"><div class="cmd-label">Inspect</div><div class="cmd-code">docker network inspect &lt;name&gt;</div></div>
+      <div class="cmd-row"><div class="cmd-label">Remove</div><div class="cmd-code">docker network rm &lt;name&gt;</div></div>
+      <div class="cmd-row"><div class="cmd-label">Remove unused</div><div class="cmd-code">docker network prune</div></div>
+    </div>
+  </div>
+
+  <div class="card card-green">
+    <h3>Container-to-container communication</h3>
+    <div class="code-block" style="font-size:11px;"># 1. Create a custom network
+docker network create myapp-net
+
+# 2. Run containers on same network — reference by name!
+docker run -d --name db --network myapp-net postgres
+docker run -d --name web --network myapp-net -p 80:80 nginx
+
+# Inside the web container you can reach db at:
+#   db:5432   (container name = DNS hostname)
+# Default bridge network does NOT support name-based DNS</div>
+    <div class="tip">Always create a custom bridge network for multi-container apps. Container DNS by name only works on custom (non-default) bridge networks.</div>
+  </div>
+</div>
+
+<!-- VOLUMES -->
+<div class="section" id="volumes">
+  <h2>Volumes & Storage</h2>
+
+  <div class="card card-blue">
+    <h3>Why volumes?</h3>
+    <p>Container filesystems are <em>ephemeral</em> — data is lost when a container is removed. Volumes persist data outside the container lifecycle.</p>
+    <div class="grid3">
+      <div style="text-align:center;padding:12px;background:var(--color-background-secondary);border-radius:8px;">
+        <div style="font-size:20px;margin-bottom:4px;">📦</div>
+        <div style="font-weight:500;font-size:13px;">Named Volume</div>
+        <div style="font-size:12px;color:var(--color-text-secondary);margin-top:4px;">Managed by Docker. Best for most cases.</div>
+      </div>
+      <div style="text-align:center;padding:12px;background:var(--color-background-secondary);border-radius:8px;">
+        <div style="font-size:20px;margin-bottom:4px;">📁</div>
+        <div style="font-weight:500;font-size:13px;">Bind Mount</div>
+        <div style="font-size:12px;color:var(--color-text-secondary);margin-top:4px;">Map host path. Good for dev with live reload.</div>
+      </div>
+      <div style="text-align:center;padding:12px;background:var(--color-background-secondary);border-radius:8px;">
+        <div style="font-size:20px;margin-bottom:4px;">💾</div>
+        <div style="font-weight:500;font-size:13px;">tmpfs Mount</div>
+        <div style="font-size:12px;color:var(--color-text-secondary);margin-top:4px;">In-memory only. Fast, non-persistent.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-teal">
+    <h3>Named volumes</h3>
+    <div class="cmd-row"><div class="cmd-label">Create</div><div class="cmd-code">docker volume create mydata</div></div>
+    <div class="cmd-row"><div class="cmd-label">List</div><div class="cmd-code">docker volume ls</div></div>
+    <div class="cmd-row"><div class="cmd-label">Inspect</div><div class="cmd-code">docker volume inspect mydata</div></div>
+    <div class="cmd-row"><div class="cmd-label">Delete</div><div class="cmd-code">docker volume rm mydata</div></div>
+    <div class="cmd-row"><div class="cmd-label">Remove unused</div><div class="cmd-code">docker volume prune</div></div>
+    <div class="code-block" style="margin-top:12px;font-size:11px;"># Mount named volume (-v shorthand)
+docker run -v mydata:/app/data &lt;image&gt;
+
+# Mount named volume (--mount verbose form)
+docker run --mount type=volume,src=mydata,dst=/app/data &lt;image&gt;</div>
+  </div>
+
+  <div class="card card-amber">
+    <h3>Bind mounts</h3>
+    <div class="code-block" style="font-size:11px;"># Mount current dir to /app — live code reload!
+docker run -v $(pwd):/app &lt;image&gt;
+
+# Read-only bind mount
+docker run -v $(pwd)/config:/etc/config:ro &lt;image&gt;
+
+# --mount form (explicit, more readable)
+docker run --mount type=bind,src=$(pwd),dst=/app &lt;image&gt;</div>
+    <div class="warn">Bind mounts expose host filesystem to container. Use carefully — avoid mounting sensitive directories.</div>
+  </div>
+
+  <div class="card card-green">
+    <h3>tmpfs (memory-only)</h3>
+    <div class="code-block" style="font-size:11px;"># Data lives in RAM only — gone when container stops
+docker run --tmpfs /app/cache &lt;image&gt;
+
+# Or with --mount
+docker run --mount type=tmpfs,dst=/app/cache &lt;image&gt;</div>
+    <p style="margin-top:8px;">Use for sensitive data like passwords that shouldn't be written to disk, or as a high-speed scratch space.</p>
+  </div>
+</div>
+
+<!-- COMPOSE -->
+<div class="section" id="compose">
+  <h2>Docker Compose</h2>
+
+  <div class="card card-blue">
+    <h3>What is Compose?</h3>
+    <p>Tool for defining and running multi-container applications. A single <code>docker-compose.yml</code> file defines all services, networks, and volumes.</p>
+    <div class="cmd-row"><div class="cmd-label">Start all services</div><div class="cmd-code">docker compose up</div></div>
+    <div class="cmd-row"><div class="cmd-label">Start detached</div><div class="cmd-code">docker compose up -d</div></div>
+    <div class="cmd-row"><div class="cmd-label">Stop all</div><div class="cmd-code">docker compose down</div></div>
+    <div class="cmd-row"><div class="cmd-label">Stop + remove volumes</div><div class="cmd-code">docker compose down -v</div></div>
+    <div class="cmd-row"><div class="cmd-label">View logs</div><div class="cmd-code">docker compose logs -f</div></div>
+    <div class="cmd-row"><div class="cmd-label">List services</div><div class="cmd-code">docker compose ps</div></div>
+    <div class="cmd-row"><div class="cmd-label">Rebuild images</div><div class="cmd-code">docker compose build</div></div>
+    <div class="cmd-row"><div class="cmd-label">Run one-off command</div><div class="cmd-code">docker compose run &lt;service&gt; &lt;cmd&gt;</div></div>
+    <div class="cmd-row"><div class="cmd-label">Scale service</div><div class="cmd-code">docker compose up --scale web=3</div></div>
+    <div class="cmd-row"><div class="cmd-label">Exec into service</div><div class="cmd-code">docker compose exec &lt;service&gt; bash</div></div>
+  </div>
+
+  <div class="card card-teal">
+    <h3>Complete docker-compose.yml example</h3>
+    <div class="code-block" style="font-size:11px;">version: '3.9'
+
+services:
+  web:
+    build: .                          # build from local Dockerfile
+    image: myapp:latest
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://db/mydb
+      - REDIS_URL=redis://cache:6379
+    volumes:
+      - .:/app                        # bind mount for dev
+    depends_on:
+      db:
+        condition: service_healthy    # wait for DB to be ready
+      cache:
+        condition: service_started
+    restart: unless-stopped
+    networks:
+      - backend
+
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: mydb
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: pass
+    volumes:
+      - pgdata:/var/lib/postgresql/data  # named volume
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U user"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - backend
+
+  cache:
+    image: redis:7-alpine
+    networks:
+      - backend
+
+volumes:
+  pgdata:                             # declare named volume
+
+networks:
+  backend:
+    driver: bridge</div>
+  </div>
+
+  <div class="card card-amber">
+    <h3>Compose — key fields reference</h3>
+    <table class="table">
+      <thead><tr><th>Field</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>build</code></td><td>Path to Dockerfile context, or <code>{context, dockerfile}</code></td></tr>
+        <tr><td><code>image</code></td><td>Image name to use or tag as</td></tr>
+        <tr><td><code>ports</code></td><td>Host:container port mapping</td></tr>
+        <tr><td><code>environment</code></td><td>Env vars as list or map</td></tr>
+        <tr><td><code>env_file</code></td><td>Load env vars from file (e.g. <code>.env</code>)</td></tr>
+        <tr><td><code>volumes</code></td><td>Mount volumes or bind mounts</td></tr>
+        <tr><td><code>depends_on</code></td><td>Start order + optional healthcheck condition</td></tr>
+        <tr><td><code>networks</code></td><td>Attach service to named networks</td></tr>
+        <tr><td><code>restart</code></td><td><code>no</code> / <code>always</code> / <code>unless-stopped</code> / <code>on-failure</code></td></tr>
+        <tr><td><code>healthcheck</code></td><td>Check if service is ready</td></tr>
+        <tr><td><code>deploy</code></td><td>Replicas, resource limits (Swarm/Kubernetes)</td></tr>
+        <tr><td><code>profiles</code></td><td>Only start service when profile is active</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- WORKFLOW -->
+<div class="section" id="workflow">
+  <h2>Real-world Workflow</h2>
+
+  <div class="card card-blue">
+    <h3>Complete dev-to-prod workflow</h3>
+    <div class="code-block" style="font-size:11px;"># 1. Write your app + Dockerfile
+
+# 2. Build image locally
+docker build -t myapp:v1.0 .
+
+# 3. Test locally
+docker run -d -p 8000:8000 --name test-app myapp:v1.0
+docker logs test-app
+docker exec -it test-app /bin/bash   # debug if needed
+
+# 4. Tag for registry
+docker tag myapp:v1.0 myusername/myapp:v1.0
+
+# 5. Push to DockerHub
+docker login
+docker push myusername/myapp:v1.0
+
+# 6. On the production server
+docker pull myusername/myapp:v1.0
+docker run -d -p 80:8000 --name prod-app myusername/myapp:v1.0
+
+# 7. Update (zero-downtime pattern)
+docker pull myusername/myapp:v1.1
+docker stop prod-app && docker rm prod-app
+docker run -d -p 80:8000 --name prod-app myusername/myapp:v1.1</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card card-teal">
+      <h3>.dockerignore</h3>
+      <p>Prevents files from being sent to build context — keeps images small and fast.</p>
+      <div class="code-block" style="font-size:11px;">.git
+.gitignore
+.env
+node_modules
+__pycache__
+*.pyc
+.pytest_cache
+.coverage
+dist
+build
+*.log
+README.md
+docker-compose*.yml</div>
+    </div>
+    <div class="card card-amber">
+      <h3>Restart policies</h3>
+      <table class="table">
+        <thead><tr><th>Policy</th><th>Behaviour</th></tr></thead>
+        <tbody>
+          <tr><td><code>no</code></td><td>Never restart (default)</td></tr>
+          <tr><td><code>always</code></td><td>Always restart, even on manual stop</td></tr>
+          <tr><td><code>unless-stopped</code></td><td>Restart unless explicitly stopped</td></tr>
+          <tr><td><code>on-failure</code></td><td>Restart only on non-zero exit code</td></tr>
+        </tbody>
+      </table>
+      <div class="code-block" style="margin-top:10px;font-size:11px;">docker run --restart unless-stopped nginx</div>
+    </div>
+  </div>
+
+  <div class="card card-purple">
+    <h3>Environment variables & secrets</h3>
+    <div class="code-block" style="font-size:11px;"># Pass single var
+docker run -e DB_PASS=secret &lt;image&gt;
+
+# Load from .env file
+docker run --env-file .env &lt;image&gt;
+
+# .env file format (no quotes needed)
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=myapp
+
+# In Compose — env_file automatically loads .env from same dir
+# Never commit .env to git — add to .gitignore!</div>
+    <div class="warn">Never bake secrets into images via ARG or ENV in Dockerfile — they're visible in docker history. Use Docker Secrets (Swarm) or an external vault like HashiCorp Vault.</div>
+  </div>
+</div>
+
+<!-- ADVANCED -->
+<div class="section" id="advanced">
+  <h2>Advanced Topics</h2>
+
+  <div class="card card-blue">
+    <h3>Multi-stage builds</h3>
+    <p>Dramatically shrink production image size by discarding build tools.</p>
+    <div class="code-block" style="font-size:11px;"># Node.js example
+FROM node:20 AS build
+WORKDIR /app
+COPY package*.json .
+RUN npm ci
+COPY . .
+RUN npm run build                 # produces /app/dist
+
+FROM nginx:alpine                 # tiny final image (~23MB)
+COPY --from=build /app/dist /usr/share/nginx/html
+EXPOSE 80
+CMD ["nginx","-g","daemon off;"]</div>
+  </div>
+
+  <div class="card card-teal">
+    <h3>Resource limits</h3>
+    <div class="code-block" style="font-size:11px;"># Limit CPU and memory
+docker run --cpus="1.5" --memory="512m" &lt;image&gt;
+
+# Memory + memory-swap (swap = total, not extra)
+docker run --memory="512m" --memory-swap="1g" &lt;image&gt;
+
+# In docker-compose.yml (compose v3 with deploy):
+services:
+  web:
+    deploy:
+      resources:
+        limits:
+          cpus: '1.5'
+          memory: 512M
+        reservations:
+          cpus: '0.5'
+          memory: 128M</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card card-amber">
+      <h3>Container health checks</h3>
+      <div class="code-block" style="font-size:11px;"># In Dockerfile
+HEALTHCHECK --interval=30s \
+            --timeout=10s \
+            --start-period=5s \
+            --retries=3 \
+  CMD curl -f http://localhost/health \
+      || exit 1
+
+# docker ps shows:
+# STATUS: Up (healthy) / (unhealthy) / (starting)</div>
+    </div>
+    <div class="card card-purple">
+      <h3>Docker context</h3>
+      <div class="code-block" style="font-size:11px;"># Manage remote Docker hosts
+docker context create prod \
+  --docker "host=ssh://user@server"
+
+docker context use prod
+docker ps          # ← runs on remote server!
+
+docker context use default  # back to local
+docker context ls</div>
+    </div>
+  </div>
+
+  <div class="card card-green">
+    <h3>Debugging patterns</h3>
+    <div class="code-block" style="font-size:11px;"># Container exited immediately — check logs
+docker logs &lt;container&gt;
+
+# Container won't start — run interactively to debug
+docker run -it --entrypoint /bin/bash &lt;image&gt;
+
+# Debug a running container's network
+docker exec -it &lt;container&gt; curl http://other-service
+
+# Inspect full container config (env vars, mounts, etc.)
+docker inspect &lt;container&gt; | grep -A 20 '"Env"'
+
+# Monitor resource usage live
+docker stats &lt;container&gt;
+
+# See what changed from base image
+docker diff &lt;container&gt;
+
+# Copy files out of a stopped container
+docker cp &lt;container&gt;:/var/log/app.log ./logs/</div>
+  </div>
+
+  <div class="card card-red">
+    <h3>Security hardening checklist</h3>
+    <ul>
+      <li>Use <code>USER</code> to run as non-root inside container</li>
+      <li>Use <code>--read-only</code> flag for immutable containers</li>
+      <li>Use <code>--no-new-privileges</code> to block privilege escalation</li>
+      <li>Scan images: <code>docker scout cves &lt;image&gt;</code></li>
+      <li>Pin base image versions — never use <code>:latest</code> in production</li>
+      <li>Use slim/distroless images to minimise attack surface</li>
+      <li>Never mount Docker socket (<code>/var/run/docker.sock</code>) unless necessary</li>
+      <li>Use Docker secrets for sensitive data, not environment variables</li>
+      <li>Enable Content Trust: <code>export DOCKER_CONTENT_TRUST=1</code></li>
+      <li>Limit container capabilities: <code>--cap-drop ALL --cap-add &lt;needed&gt;</code></li>
+    </ul>
+  </div>
+
+  <div class="card card-blue">
+    <h3>Use cases where Docker shines</h3>
+    <div class="grid2" style="margin-top:4px;">
+      <div><span class="badge badge-blue">Microservices</span><p style="margin-top:6px;margin-bottom:0;">Each service in its own container — independent deployment and scaling.</p></div>
+      <div><span class="badge badge-green">CI/CD pipelines</span><p style="margin-top:6px;margin-bottom:0;">Identical environments from dev → test → prod. No "it works on CI" issues.</p></div>
+      <div><span class="badge badge-amber">Local dev</span><p style="margin-top:6px;margin-bottom:0;">Run Postgres, Redis, Kafka locally in seconds without installing anything.</p></div>
+      <div><span class="badge badge-purple">ML/AI workloads</span><p style="margin-top:6px;margin-bottom:0;">Package models with all CUDA deps. Reproducible experiments.</p></div>
+      <div><span class="badge badge-red">Cloud migration</span><p style="margin-top:6px;margin-bottom:0;">Containerise legacy apps once — run on AWS, GCP, or Azure unchanged.</p></div>
+      <div><span class="badge badge-gray">Testing & QA</span><p style="margin-top:6px;margin-bottom:0;">Spin up fresh environments per test run. Destroy after. No state leakage.</p></div>
+    </div>
+  </div>
+</div>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --subtext: #475569;
+  --accent: #2563eb;
+  --code-bg: #0f172a;
+  --code-text: #e2e8f0;
+}
+
+/* Center + constrain layout automatically */
+body > * {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Add spacing */
+body {
+  padding: 24px 20px 60px;
+}
+
+/* Better large screen behavior */
+@media (min-width: 1400px) {
+  body > * {
+    max-width: 1200px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  body {
+    padding: 16px;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f172a;
+    --card: #111827;
+    --border: #6e8098;
+    --text: #e5e7eb;
+    --subtext: #9ca3af;
+    --accent: #3b82f6;
+    --code-bg: #020617;
+    --code-text: #e2e8f0;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 24px;
+  line-height: 1.6;
+}
+
+h2 {
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+
+h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+p {
+  color: var(--subtext);
+}
+
+/* NAV */
+.nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  padding: 10px 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--border);
+   max-width: 1100px;
+  margin: 0 auto 20px;
+}
+
+.nav-btn {
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--subtext);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.nav-btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.nav-btn.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+/* CARD */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+/* GRID */
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.grid3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+
+/* CODE */
+code {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 3px 6px;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+}
+
+.code-block {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 14px;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+}
+
+/* FLOW */
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.flow-box {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.flow-arrow {
+  color: var(--subtext);
+}
+
+/* TABLE */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th, .table td {
+  border-bottom: 1px solid var(--border);
+  padding: 8px;
+}
+
+.table th {
+  background: var(--bg);
+  text-align: left;
+}
+
+/* SMALL FIXES */
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
+</style>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
